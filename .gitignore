@@ -1,0 +1,43 @@
+# Dependencies & Package Managers
+node_modules/
+.pnpm-store/
+
+# Frontend Build Output (Vite / TypeScript)
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Rust & Tauri Build Artifacts
+src-tauri/target/
+src-tauri/gen/schemas/
+src-tauri/WixTools/
+*.exe
+*.msi
+*.pdb
+
+# Environment & Local Secrets
+.env
+.env.*
+!.env.example
+
+# Logs, Backups & Temporary Files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+*.bak
+*.lumorabak
+*.tmp
+*.part
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

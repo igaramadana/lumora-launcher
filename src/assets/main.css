@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+@theme {
+  /* Apple-grade optical system typography stack */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Apple Dark Mode semantic elevation ladder (neutral obsidian, violet kept strictly intentional) */
+  --color-canvas: #0a0a0f;
+  --color-rail: #12121a;
+  --color-surface: #14141d;
+  --color-surface-raised: #1c1c27;
+  --color-surface-inset: #101017;
+
+  /* Apple hairline separators & specular borders */
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Accessible ink hierarchy (all >= 4.5:1 WCAG AA on #14141d and #1c1c27) */
+  --color-ink: #f5f5f7;
+  --color-ink-secondary: #b4b4c4;
+  --color-ink-muted: #8e8ea0;
+
+  /* Lumora Violet brand accent — reserved for primary actions, selection, and live curves */
+  --color-accent: #8b5cf6;
+  --color-accent-hover: #9d74ff;
+  --color-accent-pressed: #7c3aed;
+  --color-accent-soft: rgba(139, 92, 246, 0.16);
+  --color-accent-text: #c4b5fd;
+
+  /* Apple Dark Mode system semantic signals (strictly for status & feedback) */
+  --color-good: #30d158;
+  --color-warn: #ffd60a;
+  --color-bad: #ff453a;
+}
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    line-height: 1.48;
+    letter-spacing: -0.008em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  pre {
+    user-select: text;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  a:focus-visible,
+  [role="switch"]:focus-visible {
+    outline: 2px solid var(--color-accent-text);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+}
+
+/* ==========================================================================
+   Apple Two-Layer System:
+   1. Ambient canvas glow (content layer background so glass has depth)
+   2. Liquid Glass ONLY on floating functional chrome (sidebar, toolbar, sheet)
+   3. Crisp opaque grouped surfaces for content cards (never glass on cards)
+   ========================================================================== */
+
+.lumora-canvas-ambient {
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(640px 440px at 8% 0%, rgba(139, 92, 246, 0.16), transparent 68%),
+    radial-gradient(520px 360px at 92% 6%, rgba(99, 102, 241, 0.08), transparent 70%);
+}
+
+/* Functional layer: Liquid Glass regular material */
+.glass-sidebar {
+  background: rgba(22, 22, 32, 0.68);
+  -webkit-backdrop-filter: blur(28px) saturate(1.45);
+  backdrop-filter: blur(28px) saturate(1.45);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.32);
+}
+
+.glass-toolbar {
+  background: rgba(16, 16, 24, 0.72);
+  -webkit-backdrop-filter: blur(24px) saturate(1.35);
+  backdrop-filter: blur(24px) saturate(1.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.glass-sheet {
+  background: rgba(24, 24, 34, 0.84);
+  -webkit-backdrop-filter: blur(32px) saturate(1.5);
+  backdrop-filter: blur(32px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 24px 64px rgba(0, 0, 0, 0.56);
+}
+
+.glass-segmented {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+
+/* Content layer: solid grouped macOS cards with subtle top specular hairline */
+.apple-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+.apple-card-hero {
+  background-color: var(--color-surface);
+  background-image: radial-gradient(
+    420px 220px at 100% 0%,
+    rgba(139, 92, 246, 0.13),
+    transparent 72%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.apple-inset {
+  background-color: var(--color-surface-inset);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Prominent Apple push button (1 per view max) */
+.btn-prominent {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: background-color 140ms ease, transform 90ms ease, opacity 140ms ease;
+}
+
+.btn-prominent:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.btn-prominent:active:not(:disabled) {
+  background-color: var(--color-accent-pressed);
+  transform: scale(0.988);
+}
+
+/* Secondary macOS control button */
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: var(--color-ink);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease, opacity 140ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.btn-secondary:active:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: scale(0.988);
+}
+
+/* Destructive macOS button */
+.btn-destructive {
+  background-color: rgba(255, 69, 58, 0.14);
+  color: #ff6961;
+  border: 1px solid rgba(255, 69, 58, 0.28);
+  transition: background-color 140ms ease, transform 90ms ease, opacity 140ms ease;
+}
+
+.btn-destructive:hover:not(:disabled) {
+  background-color: rgba(255, 69, 58, 0.22);
+}
+
+.btn-destructive:active:not(:disabled) {
+  transform: scale(0.988);
+}
+
+/* Accessibility adaptations required by Apple HIG (accessibility.md, liquid-glass.md) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-sidebar,
+  .glass-toolbar,
+  .glass-sheet,
+  .overlay-scrim {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .glass-sidebar {
+    background-color: #14141d !important;
+  }
+
+  .glass-toolbar {
+    background-color: #111119 !important;
+  }
+
+  .glass-sheet {
+    background-color: #181822 !important;
+  }
+
+  .overlay-scrim {
+    background-color: rgba(10, 10, 15, 0.94) !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-border: rgba(255, 255, 255, 0.24);
+    --color-border-strong: rgba(255, 255, 255, 0.38);
+    --color-ink-secondary: #d4d4e2;
+    --color-ink-muted: #b4b4c6;
+  }
+
+  .glass-sidebar,
+  .glass-toolbar,
+  .glass-sheet {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: #14141d !important;
+    border-color: rgba(255, 255, 255, 0.34) !important;
+  }
+}

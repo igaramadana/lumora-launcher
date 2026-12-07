@@ -1,0 +1,22 @@
+{
+  "launcher": {
+    "enabled": true,
+    "minimum_version": "1.0.0",
+    "latest_version": "1.0.0",
+    "force_update": false,
+    "maintenance": false,
+    "download_url": "https://github.com/lumora-rp/Lumora-Launcher/releases/latest/download/LumoraLauncher.exe",
+    "sha256": "",
+    "message": ""
+  },
+  "restart_schedule": ["06:00 WIB", "18:00 WIB"],
+  "news": [
+    {
+      "id": "launcher-v1",
+      "tag": "Launcher",
+      "date": "2026-12-07",
+      "title": "Lumora Launcher v1.0.0 is now live",
+      "summary": "Official Lumora Roleplay desktop launcher with live ping telemetry, Smart Cache Cleaner, crash diagnostics, GTA V graphics presets, and FiveM keybind sync."
+    }
+  ]
+}
